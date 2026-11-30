@@ -299,7 +299,11 @@ CREATE TABLE episodes (
     episode_duration TIME NULL,
     FOREIGN KEY (serie_id) REFERENCES series (id) ON DELETE CASCADE,
     FOREIGN KEY (season_id) REFERENCES seasons (id) ON DELETE CASCADE,
-    UNIQUE (serie_id, season_id, episode_number)
+    UNIQUE (
+        serie_id,
+        season_id,
+        episode_number
+    )
 );
 
 INSERT INTO
@@ -354,19 +358,249 @@ VALUES (
         "00:22:00"
     );
 
-    CREATE TABLE personalities (
-        id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
-        fullname VARCHAR(255) NOT NULL,
-        personality_picture VARCHAR(255) NULL,
-        birth_date DATE NULL,
-        death_date DATE NULL,
-        notable_movies VARCHAR(255) NULL,
-        notable_series VARCHAR(255) NULL,
-        profession VARCHAR(255) NULL,
-        biography TEXT NULL
+CREATE TABLE genres (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    genre_name VARCHAR(255) NOT NULL UNIQUE,
+    genre_movie_picture VARCHAR(255) NULL,
+    genre_series_picture VARCHAR(255) NULL
+);
+
+INSERT INTO
+    genres (
+        genre_name,
+        genre_movie_picture,
+        genre_series_picture
+    )
+VALUES (
+        "Action",
+        "https://image.tmdb.org/t/p/original/bvk2AAH64lP2YZs02Q3jskfHT8j.jpg",
+        "https://image.tmdb.org/t/p/original/AuPeBktAMDka67c14dA3zcr8IFa.jpg"
+    ),
+    (
+        "Comédie",
+        "https://image.tmdb.org/t/p/original/bQlw59HncOXX9alFlOYKHAvSnm.jpg",
+        "https://image.tmdb.org/t/p/original/b46Lh2ZjDjsPhwNf3tZ0HQsZm0b.jpg"
+    ),
+    (
+        "Horreur",
+        "https://image.tmdb.org/t/p/original/jfimbZmqygM83yShL4Ayc7zGgLl.jpg",
+        "https://image.tmdb.org/t/p/original/2U5TIRedxunAKImYmtuCyEkFQgc.jpg"
+    ),
+    (
+        "Science-Fiction",
+        "https://image.tmdb.org/t/p/original/y1GbghWnGatAFajOJZ7xAkOfaGZ.jpg",
+        "https://image.tmdb.org/t/p/original/q8tP6Esc8uOzrOtR0xB6YDUQtxU.jpg"
+    ),
+    (
+        "Fantastique",
+        "https://image.tmdb.org/t/p/original/ua5EHfleb44L5hfHPs2BPqRAove.jpg",
+        "https://image.tmdb.org/t/p/original/wXSnajAZ5ppTKa8Z5zzWGOK85YH.jpg"
+    ),
+    (
+        "Thriller",
+        "https://image.tmdb.org/t/p/original/jwBs4djVIe9Kz3Vu9rsI9aEEKWU.jpg",
+        "https://image.tmdb.org/t/p/original/4KuffyzUKFwJ8EyPVr4kqWgF1uZ.jpg"
+    ),
+    (
+        "Drame",
+        "https://image.tmdb.org/t/p/original/kjWIp6COK4MKF0KSffzUD8l9Kuo.jpg",
+        "https://image.tmdb.org/t/p/original/aZz0AOpYcDyYwfET9k6j3QQXPuS.jpg"
+    ),
+    (
+        "Animation",
+        "https://image.tmdb.org/t/p/original/lxD5ak7BOoinRNehOCA85CQ8ubr.jpg",
+        "https://image.tmdb.org/t/p/original/jIArNHIekrCSVgdMbKPAXpPY03Y.jpg"
+    ),
+    (
+        "Anime",
+        "https://image.tmdb.org/t/p/original/m4TUa2ciEWSlk37rOsjiSIvZDXE.jpg",
+        "https://image.tmdb.org/t/p/original/z67lpMtm8YGykJO4p89meuNMvj8.jpg"
+    ),
+    (
+        "Biopic",
+        "https://image.tmdb.org/t/p/original/bBdYxkiDVGjKHmlyGa5WG1EVTI4.jpg",
+        "https://image.tmdb.org/t/p/original/aaJF5D0XfgNoBJFQE8tOtJI5BgC.jpg"
+    ),
+    (
+        "Western",
+        "https://image.tmdb.org/t/p/original/x4biAVdPVCghBlsVIzB6NmbghIz.jpg",
+        "https://image.tmdb.org/t/p/original/miOZ4RQPDrYnOZ4gRUw15Bm6C3s.jpg"
+    ),
+    (
+        "Famille",
+        "https://image.tmdb.org/t/p/original/g4vmdG0yJK3SRsotx34FOEDelZr.jpg",
+        "https://image.tmdb.org/t/p/original/wa9pErJMpv0BzygPoeAa45GYvn0.jpg"
     );
 
-    INSERT INTO personalities (
+CREATE TABLE genres_works (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    genre_id INT NOT NULL,
+    movie_id INT NULL,
+    serie_id INT NULL,
+    FOREIGN KEY (genre_id) REFERENCES genres (id),
+    FOREIGN KEY (movie_id) REFERENCES movies (id),
+    FOREIGN KEY (serie_id) REFERENCES series (id)
+);
+
+INSERT INTO
+    genres_works (genre_id, movie_id, serie_id)
+VALUES (1, 1, NULL);
+
+INSERT INTO
+    genres_works (genre_id, movie_id, serie_id)
+VALUES (2, NULL, 2);
+
+CREATE TABLE themes (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    theme_movie_picture VARCHAR(255) NULL,
+    theme_serie_picture VARCHAR(255) NULL
+);
+
+INSERT INTO
+    themes (
+        name,
+        theme_movie_picture,
+        theme_serie_picture
+    )
+VALUES (
+        "Adaptation de jeux vidéo",
+        "https://image.tmdb.org/t/p/original/3BBjkQmdGacKYZtpmK2vIfuDmON.jpg",
+        "https://image.tmdb.org/t/p/original/8oTP3o5yZXJmP19VXdVCcHGlYhZ.jpg"
+    ),
+    (
+        "Adaptation de roman",
+        "https://image.tmdb.org/t/p/original/9nmW36k7TrBYB6abpjcFBuCDDoP.jpg",
+        "https://image.tmdb.org/t/p/original/wzfhryDOHQ1hdDIwETz5f0oQmv.jpg"
+    ),
+    (
+        "Adaptation de comics",
+        "https://image.tmdb.org/t/p/original/t9kQnqiaxQ8TLB25rTzDKLd0fdM.jpg",
+        "https://image.tmdb.org/t/p/original/fh2CStc3fKFYhkKOFyUHBGksRWj.jpg"
+    ),
+    (
+        "Adaptation de bande-dessinée",
+        "https://image.tmdb.org/t/p/original/2gaZoIp1h8tSBNKARaSjzTVaC23.jpg",
+        "https://image.tmdb.org/t/p/original/512x7nLFVWFnBtb1HFm9jYcCj7x.jpg"
+    ),
+    (
+        "Super-Héros",
+        "https://image.tmdb.org/t/p/original/pGFQCp12a8andfPlpnmXz44IIvY.jpg",
+        "https://image.tmdb.org/t/p/original/bI37vIHSH7o4IVkq37P8cfxQGMx.jpg"
+    ),
+    (
+        "Arts-Martiaux",
+        "https://image.tmdb.org/t/p/original/lFuo2EY659uWBHbWrQMc69BplGl.jpg",
+        "https://image.tmdb.org/t/p/original/vYohfMFhXEOoqrtQfOdc6rwpdJD.jpg"
+    ),
+    (
+        "Paranormal",
+        "https://image.tmdb.org/t/p/original/1AXNgpcJ4Ks4vZ6MlpyyRNw5OGD.jpg",
+        "https://image.tmdb.org/t/p/original/vE4o5pe7VczUxVNyof7XNgnv3ZW.jpg"
+    ),
+    (
+        "Hôpital",
+        "https://image.tmdb.org/t/p/original/bE2UPmPT1hI1hhpkrVdrfJfEQYy.jpg",
+        "https://image.tmdb.org/t/p/original/b1t0mS2MAqnMdh5opqi94rlDEjn.jpg"
+    ),
+    (
+        "Police",
+        "https://image.tmdb.org/t/p/original/zuskekrfW3gj9ttXNVhfdHe5n22.jpg",
+        "https://image.tmdb.org/t/p/original/wyspZaGs7CXceV3Ct7NJhcKNDkn.jpg"
+    );
+
+CREATE TABLE themes_works (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    theme_id INT NOT NULL,
+    movie_id INT NULL,
+    serie_id INT NULL,
+    FOREIGN KEY (theme_id) REFERENCES themes (id),
+    FOREIGN KEY (movie_id) REFERENCES movies (id),
+    FOREIGN KEY (serie_id) REFERENCES series (id)
+);
+
+INSERT INTO
+    themes_works (theme_id, movie_id, serie_id)
+VALUES (5, 1, NULL),
+    (5, 2, NULL),
+    (5, 3, NULL);
+
+CREATE TABLE streamings (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    streaming_name VARCHAR(255) NOT NULL,
+    streaming_image VARCHAR(255) NOT NULL,
+    streaming_icon VARCHAR(255) NOT NULL
+);
+
+INSERT INTO
+    streamings (
+        streaming_name,
+        streaming_image,
+        streaming_icon
+    )
+VALUES (
+        "Netflix",
+        "https://mir-s3-cdn-cf.behance.net/project_modules/1400/3f4fda87427327.5db8191c88bea.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/f/ff/Netflix-new-icon.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original"
+    ),
+    (
+        "Amazon Prime Video",
+        "https://variety.com/wp-content/uploads/2024/10/Prime-Video-Logo-Embed.jpg?w=1000&h=667&crop=1",
+        "https://play-lh.googleusercontent.com/qyXqjzPggunbifX0ODhCehdy4ei0F90u0N3f4pPk8NhgCZD75dH8bdQYPROGRVlTVOs8B8JAT58X6ImMZv5ugHg"
+    ),
+    (
+        "Disney +",
+        "https://i.ytimg.com/vi/EWxFJlPN8Iw/maxresdefault.jpg",
+        "https://upload.wikimedia.org/wikipedia/commons/2/22/Official_Disney.com_Logo.jpg?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=original"
+    ),
+    (
+        "HBO Max",
+        "https://sm.ign.com/ign_fr/cover/h/hbo-max/hbo-max_gq6p.jpg",
+        "https://m.media-amazon.com/images/I/717+-1StDDL.png"
+    ),
+    (
+        "Crunchyroll",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtToWszhYVoWIfFVQjfhWHRTqeWrw9Dx0BognxRkhSXA&s=10",
+        "https://m.media-amazon.com/images/I/41o03HyOYlL.png"
+    );
+
+CREATE TABLE streaming_works (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    streaming_id INT NOT NULL,
+    movie_id INT NULL,
+    serie_id INT NULL,
+    isOriginal BOOLEAN NOT NULL,
+    FOREIGN KEY (streaming_id) REFERENCES streamings (id),
+    FOREIGN KEY (movie_id) REFERENCES movies (id),
+    FOREIGN KEY (serie_id) REFERENCES series (id)
+);
+
+INSERT INTO
+    streaming_works (
+        streaming_id,
+        movie_id,
+        serie_id,
+        isOriginal
+    )
+VALUES (3, 1, NULL, FALSE),
+    (3, 2, NULL, FALSE),
+    (3, 3, NULL, FALSE),
+    (3, NULL, 1, FALSE);
+
+CREATE TABLE personalities (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    fullname VARCHAR(255) NOT NULL,
+    personality_picture VARCHAR(255) NULL,
+    birth_date DATE NULL,
+    death_date DATE NULL,
+    notable_movies VARCHAR(255) NULL,
+    notable_series VARCHAR(255) NULL,
+    profession VARCHAR(255) NULL,
+    biography TEXT NULL
+);
+
+INSERT INTO
+    personalities (
         fullname,
         personality_picture,
         birth_date,
@@ -376,7 +610,7 @@ VALUES (
         profession,
         biography
     )
-    VALUES (
+VALUES (
         "Tobey Maguire",
         "https://image.tmdb.org/t/p/original/dvnElosRaSHzek06edIk7VHCrV5.jpg",
         "1975-06-27",
@@ -397,20 +631,21 @@ VALUES (
         "Kirsten Dunst est une actrice et mannequin américano-allemande, révélée dans les années 90 par les films 'Jumanji', 'Entretien avec un vampire', et 'Virgin Suicide'. Elle se fait connaître dans le monde grâce à son rôle de Mary-Jane Watson dans la trilogie Spider-Man de Sam Raimi de 2002 à 2007, aux côtés de Tobey Maguire et James Franco."
     );
 
-    CREATE TABLE castings (
-        id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
-        personality_id INT NOT NULL,
-        movie_id INT NULL,
-        serie_id INT NULL,
-        side ENUM('Acting', 'Directing') NOT NULL,
-        role VARCHAR(255) NOT NULL,
-        presence_serie VARCHAR(255) NULL,
-        FOREIGN KEY (personality_id) REFERENCES personalities(id),
-        FOREIGN KEY (movie_id) REFERENCES movies(id),
-        FOREIGN KEY (serie_id) REFERENCES series(id)
-    );
+CREATE TABLE castings (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    personality_id INT NOT NULL,
+    movie_id INT NULL,
+    serie_id INT NULL,
+    side ENUM('Acting', 'Directing') NOT NULL,
+    role VARCHAR(255) NOT NULL,
+    presence_serie VARCHAR(255) NULL,
+    FOREIGN KEY (personality_id) REFERENCES personalities (id),
+    FOREIGN KEY (movie_id) REFERENCES movies (id),
+    FOREIGN KEY (serie_id) REFERENCES series (id)
+);
 
-    INSERT INTO castings (
+INSERT INTO
+    castings (
         personality_id,
         movie_id,
         serie_id,
@@ -418,7 +653,7 @@ VALUES (
         role,
         presence_serie
     )
-    VALUES (
+VALUES (
         1,
         1,
         NULL,
