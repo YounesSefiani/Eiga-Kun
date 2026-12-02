@@ -250,7 +250,9 @@ CREATE TABLE seasons (
     first_episode_date DATE NULL,
     last_episode_date DATE NULL,
     FOREIGN KEY (serie_id) REFERENCES series (id) ON DELETE CASCADE,
-    UNIQUE (serie_id, season_number)
+    UNIQUE (serie_id, season_number),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 INSERT INTO
@@ -303,7 +305,9 @@ CREATE TABLE episodes (
         serie_id,
         season_id,
         episode_number
-    )
+    ),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 INSERT INTO
@@ -362,14 +366,16 @@ CREATE TABLE genres (
     id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
     genre_name VARCHAR(255) NOT NULL UNIQUE,
     genre_movie_picture VARCHAR(255) NULL,
-    genre_series_picture VARCHAR(255) NULL
+    genre_serie_picture VARCHAR(255) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 INSERT INTO
     genres (
         genre_name,
         genre_movie_picture,
-        genre_series_picture
+        genre_serie_picture
     )
 VALUES (
         "Action",
@@ -444,22 +450,23 @@ CREATE TABLE genres_works (
 
 INSERT INTO
     genres_works (genre_id, movie_id, serie_id)
-VALUES (1, 1, NULL);
-
-INSERT INTO
-    genres_works (genre_id, movie_id, serie_id)
-VALUES (2, NULL, 2);
+VALUES (1, 1, NULL),
+    (1, 2, NULL),
+    (1, 3, NULL),
+    (2, NULL, 1);
 
 CREATE TABLE themes (
     id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
-    name VARCHAR(255) NOT NULL,
+    theme_name VARCHAR(255) NOT NULL,
     theme_movie_picture VARCHAR(255) NULL,
-    theme_serie_picture VARCHAR(255) NULL
+    theme_serie_picture VARCHAR(255) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 INSERT INTO
     themes (
-        name,
+        theme_name,
         theme_movie_picture,
         theme_serie_picture
     )
@@ -529,7 +536,9 @@ CREATE TABLE streamings (
     id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
     streaming_name VARCHAR(255) NOT NULL,
     streaming_image VARCHAR(255) NOT NULL,
-    streaming_icon VARCHAR(255) NOT NULL
+    streaming_icon VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 INSERT INTO
@@ -587,6 +596,83 @@ VALUES (3, 1, NULL, FALSE),
     (3, 3, NULL, FALSE),
     (3, NULL, 1, FALSE);
 
+CREATE TABLE universes (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    universe_name VARCHAR(255) NOT NULL,
+    universe_image VARCHAR(255) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO
+    universes (universe_name, universe_image)
+VALUES (
+        "Marvel Studios",
+        "https://www.comicsblog.fr/images/news/crop2_mst-2029.jpg"
+    );
+
+CREATE TABLE universe_works (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    universe_id INT NOT NULL,
+    movie_id INT NULL,
+    serie_id INT NULL,
+    FOREIGN KEY (universe_id) REFERENCES universes (id),
+    FOREIGN KEY (movie_id) REFERENCES movies (id),
+    FOREIGN KEY (serie_id) REFERENCES series (id)
+);
+
+INSERT INTO
+    universe_works (
+        universe_id,
+        movie_id,
+        serie_id
+    )
+VALUES (1, 1, NULL),
+    (1, 2, NULL),
+    (1, 3, NULL);
+
+CREATE TABLE subUniverses (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    universe_id INT NOT NULL,
+    sub_universe_name VARCHAR(255) NOT NULL,
+    sub_universe_image VARCHAR(255) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (universe_id) REFERENCES universes (id)
+);
+
+INSERT INTO
+    subUniverses (
+        universe_id,
+        sub_universe_name,
+        sub_universe_image
+    )
+VALUES (
+        1,
+        "Spider-Man",
+        "https://www.comicsblog.fr/images/news/crop2_mst-2029.jpg"
+    );
+
+CREATE TABLE subUniverse_works (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    subUniverse_id INT NOT NULL,
+    movie_id INT NULL,
+    serie_id INT NULL,
+    FOREIGN KEY (subUniverse_id) REFERENCES subUniverses (id),
+    FOREIGN KEY (movie_id) REFERENCES movies (id),
+    FOREIGN KEY (serie_id) REFERENCES series (id)
+);
+
+INSERT INTO
+    subUniverse_works (
+        subUniverse_id,
+        movie_id,
+        serie_id
+    )
+VALUES (1, 1, NULL),
+    (1, 2, NULL),
+    (1, 3, NULL);
+
 CREATE TABLE personalities (
     id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
     fullname VARCHAR(255) NOT NULL,
@@ -596,7 +682,9 @@ CREATE TABLE personalities (
     notable_movies VARCHAR(255) NULL,
     notable_series VARCHAR(255) NULL,
     profession VARCHAR(255) NULL,
-    biography TEXT NULL
+    biography TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 INSERT INTO
@@ -699,5 +787,29 @@ VALUES (
         NULL,
         'Acting',
         'Mary-Jane Watson',
+        NULL
+    );
+
+CREATE TABLE users (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(255) NOT NULL UNIQUE,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    user_image VARCHAR(255) NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO
+    users (
+        username,
+        email,
+        password,
+        user_image
+    )
+VALUES (
+        'machin',
+        'machin@example.com',
+        'password12345!',
         NULL
     );
