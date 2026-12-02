@@ -42,6 +42,17 @@ class StreamingManager extends AbstractManager {
         return movies;
     }
 
+    async readStreamingsInMovie(id) {
+        const [streamings] = await this.database.query(
+            `SELECT ${this.table}.*, streaming_works.isOriginal  
+            FROM ${this.table}
+            JOIN streaming_works ON ${this.table}.id = streaming_works.streaming_id
+            WHERE streaming_works.movie_id = ?`,
+            [id]
+        );
+        return streamings;
+    }
+
     async readSeriesByStreaming(id) {
         const [series] = await this.database.query(
             `SELECT series.*, ${this.table}.streaming_name AS streaming_name 
@@ -52,6 +63,17 @@ class StreamingManager extends AbstractManager {
             [id]
         );
         return series;
+    }
+
+    async readStreamingsInSerie(id) {
+        const [streamings] = await this.database.query(
+            `SELECT ${this.table}.*, streaming_works.isOriginal  
+            FROM ${this.table}
+            JOIN streaming_works ON ${this.table}.id = streaming_works.streaming_id
+            WHERE streaming_works.serie_id = ?`,
+            [id]
+        );
+        return streamings;
     }
     
     // U - CRUD - UPDATE
