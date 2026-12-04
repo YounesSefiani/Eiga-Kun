@@ -443,9 +443,9 @@ CREATE TABLE genres_works (
     genre_id INT NOT NULL,
     movie_id INT NULL,
     serie_id INT NULL,
-    FOREIGN KEY (genre_id) REFERENCES genres (id),
-    FOREIGN KEY (movie_id) REFERENCES movies (id),
-    FOREIGN KEY (serie_id) REFERENCES series (id)
+    FOREIGN KEY (genre_id) REFERENCES genres (id) ON DELETE CASCADE,
+    FOREIGN KEY (movie_id) REFERENCES movies (id) ON DELETE CASCADE,
+    FOREIGN KEY (serie_id) REFERENCES series (id) ON DELETE CASCADE
 );
 
 INSERT INTO
@@ -521,9 +521,9 @@ CREATE TABLE themes_works (
     theme_id INT NOT NULL,
     movie_id INT NULL,
     serie_id INT NULL,
-    FOREIGN KEY (theme_id) REFERENCES themes (id),
-    FOREIGN KEY (movie_id) REFERENCES movies (id),
-    FOREIGN KEY (serie_id) REFERENCES series (id)
+    FOREIGN KEY (theme_id) REFERENCES themes (id) ON DELETE CASCADE,
+    FOREIGN KEY (movie_id) REFERENCES movies (id) ON DELETE CASCADE,
+    FOREIGN KEY (serie_id) REFERENCES series (id) ON DELETE CASCADE
 );
 
 INSERT INTO
@@ -579,9 +579,9 @@ CREATE TABLE streaming_works (
     movie_id INT NULL,
     serie_id INT NULL,
     isOriginal BOOLEAN NOT NULL,
-    FOREIGN KEY (streaming_id) REFERENCES streamings (id),
-    FOREIGN KEY (movie_id) REFERENCES movies (id),
-    FOREIGN KEY (serie_id) REFERENCES series (id)
+    FOREIGN KEY (streaming_id) REFERENCES streamings (id) ON DELETE CASCADE,
+    FOREIGN KEY (movie_id) REFERENCES movies (id) ON DELETE CASCADE,
+    FOREIGN KEY (serie_id) REFERENCES series (id) ON DELETE CASCADE
 );
 
 INSERT INTO
@@ -616,9 +616,9 @@ CREATE TABLE universe_works (
     universe_id INT NOT NULL,
     movie_id INT NULL,
     serie_id INT NULL,
-    FOREIGN KEY (universe_id) REFERENCES universes (id),
-    FOREIGN KEY (movie_id) REFERENCES movies (id),
-    FOREIGN KEY (serie_id) REFERENCES series (id)
+    FOREIGN KEY (universe_id) REFERENCES universes (id) ON DELETE CASCADE,
+    FOREIGN KEY (movie_id) REFERENCES movies (id) ON DELETE CASCADE,
+    FOREIGN KEY (serie_id) REFERENCES series (id) ON DELETE CASCADE
 );
 
 INSERT INTO
@@ -636,9 +636,9 @@ CREATE TABLE subUniverses (
     universe_id INT NOT NULL,
     sub_universe_name VARCHAR(255) NOT NULL,
     sub_universe_image VARCHAR(255) NULL,
+    FOREIGN KEY (universe_id) REFERENCES universes (id) ON DELETE CASCADE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    FOREIGN KEY (universe_id) REFERENCES universes (id)
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 INSERT INTO
@@ -658,9 +658,9 @@ CREATE TABLE subUniverse_works (
     subUniverse_id INT NOT NULL,
     movie_id INT NULL,
     serie_id INT NULL,
-    FOREIGN KEY (subUniverse_id) REFERENCES subUniverses (id),
-    FOREIGN KEY (movie_id) REFERENCES movies (id),
-    FOREIGN KEY (serie_id) REFERENCES series (id)
+    FOREIGN KEY (subUniverse_id) REFERENCES subUniverses (id) ON DELETE CASCADE,
+    FOREIGN KEY (movie_id) REFERENCES movies (id) ON DELETE CASCADE,
+    FOREIGN KEY (serie_id) REFERENCES series (id) ON DELETE CASCADE
 );
 
 INSERT INTO
@@ -672,6 +672,95 @@ INSERT INTO
 VALUES (1, 1, NULL),
     (1, 2, NULL),
     (1, 3, NULL);
+
+CREATE TABLE nationalities (
+    id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+    nationality_name VARCHAR(255) NOT NULL,
+    nationality_flag VARCHAR(255) NULL,
+    nationality_code VARCHAR(10) NOT NULL
+);
+
+INSERT INTO
+    nationalities (
+        nationality_name,
+        nationality_flag,
+        nationality_code
+    )
+VALUES (
+        "Etats-Unis",
+        "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg",
+        "USA"
+    ),
+    (
+        "France",
+        "https://upload.wikimedia.org/wikipedia/en/c/c3/Flag_of_France.svg",
+        "FR"
+    ),
+    (
+        "Japon",
+        "https://upload.wikimedia.org/wikipedia/en/9/9e/Flag_of_Japan.svg",
+        "JP"
+    ),
+    (
+        "Royaume-Uni",
+        "https://upload.wikimedia.org/wikipedia/en/a/ae/Flag_of_the_United_Kingdom.svg",
+        "UK"
+    ),
+    (
+        "Allemagne",
+        "https://upload.wikimedia.org/wikipedia/en/b/ba/Flag_of_Germany.svg",
+        "DE"
+    ),
+    (
+        "Italie",
+        "https://upload.wikimedia.org/wikipedia/en/0/03/Flag_of_Italy.svg",
+        "IT"
+    ),
+    (
+        "Espagne",
+        "https://upload.wikimedia.org/wikipedia/en/9/9a/Flag_of_Spain.svg",
+        "ES"
+    ),
+    (
+        "Canada",
+        "https://upload.wikimedia.org/wikipedia/en/c/cf/Flag_of_Canada.svg",
+        "CA"
+    ),
+    (
+        "Australie",
+        "https://upload.wikimedia.org/wikipedia/en/b/b9/Flag_of_Australia.svg",
+        "AU"
+    ),
+    (
+        "Inde",
+        "https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg",
+        "IN"
+    ),
+    (
+        "Chine",
+        "https://upload.wikimedia.org/wikipedia/commons/f/fa/Flag_of_the_People%27s_Republic_of_China.svg",
+        "CN"
+    ),
+    (
+        "Brésil",
+        "https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg",
+        "BR"
+    ),
+    (
+        "Mexique",
+        "https://upload.wikimedia.org/wikipedia/commons/f/fc/Flag_of_Mexico.svg",
+        "MX"
+    ),
+    (
+        "Argentine",
+        "https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_Argentina.svg",
+        "AR"
+    ),
+    (
+        "Corée du Sud",
+        "https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg",
+        "KR"
+    );
 
 CREATE TABLE personalities (
     id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
@@ -727,9 +816,9 @@ CREATE TABLE castings (
     side ENUM('Acting', 'Directing') NOT NULL,
     role VARCHAR(255) NOT NULL,
     presence_serie VARCHAR(255) NULL,
-    FOREIGN KEY (personality_id) REFERENCES personalities (id),
-    FOREIGN KEY (movie_id) REFERENCES movies (id),
-    FOREIGN KEY (serie_id) REFERENCES series (id)
+    FOREIGN KEY (personality_id) REFERENCES personalities (id) ON DELETE CASCADE,
+    FOREIGN KEY (movie_id) REFERENCES movies (id) ON DELETE CASCADE,
+    FOREIGN KEY (serie_id) REFERENCES series (id) ON DELETE CASCADE
 );
 
 INSERT INTO
@@ -788,6 +877,73 @@ VALUES (
         'Acting',
         'Mary-Jane Watson',
         NULL
+    );
+
+     CREATE TABLE nationalities_works_personalities (
+        id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+        nationality_id INT NOT NULL,
+        movie_id INT NULL,
+        serie_id INT NULL,
+        personality_id INT NULL,
+        FOREIGN KEY (nationality_id) REFERENCES nationalities(id) ON DELETE CASCADE,
+        FOREIGN KEY (movie_id) REFERENCES movies(id) ON DELETE CASCADE,
+        FOREIGN KEY (serie_id) REFERENCES series(id) ON DELETE CASCADE,
+        FOREIGN KEY (personality_id) REFERENCES personalities(id) ON DELETE CASCADE
+    );
+
+    INSERT INTO nationalities_works_personalities (
+        nationality_id,
+        movie_id,
+        serie_id,
+        personality_id
+    )
+VALUES (
+        1,
+        1,
+        NULL,
+        NULL
+    ),
+    (
+        1,
+        2,
+        NULL,
+        NULL
+    ),
+    (
+        1,
+        3,
+        NULL,
+        NULL
+    ),
+    (
+        2,
+        4,
+        NULL,
+        NULL
+    ),
+    (
+        1,
+        NULL,
+        1,
+        NULL
+    ),
+    (
+        1,
+        NULL,
+        NULL,
+        1
+    ),
+    (
+        1,
+        NULL,
+        NULL,
+        2
+    ),
+    (
+        5,
+        NULL,
+        NULL,
+        2
     );
 
 CREATE TABLE users (
