@@ -66,11 +66,11 @@ const editPersonality = async (req, res, next) => {
         if (!updatedPersonality) {
             return res.status(404).json({ error: "Personality not found after update" });
         }
-        res.status(200).json({ message: "Personnalité mise à jour avec succès.",
+        res.status(200).json({ message: "Personality updated successfully.",
             updatePersonality: updatedPersonality,
         });
     } catch (error) {
-        console.error("Erreur lors de la mise à jour de la personnalité:", error);
+        console.error("Error updating personality:", error);
         next(error)
         res.status(500).json({ error: error.message });
     }
@@ -88,7 +88,7 @@ const addPersonality = async (req, res, next) => {
     try {
         const createdPersonality = await tables.personalities.createPersonality(personalityDatas);
         res.status(201).json({
-            message: "Personnalité ajoutée avec succès.",
+            message: "Personality added successfully.",
             id: createdPersonality,
             personalityDatas,
         });
@@ -96,7 +96,7 @@ const addPersonality = async (req, res, next) => {
         if (files?.personality_picture) {
             files.personality_picture.forEach((file => {
                 fs.unlink(file.path, (err) => {
-                    if (err) console.error('Erreur lors de la suppression du fichier:', err);
+                    if (err) console.error('Error deleting file:', err);
                 });
             }));
         }
@@ -111,11 +111,11 @@ const destroyPersonality = async (req, res, next) => {
     const { id } = req.params;
     try {
         await tables.personalities.deletePersonality(id);
-        res.status(200).json({ message : "Personnalité supprimée avec succès"});
+        res.status(200).json({ message : "Personality deleted successfully."});
     } catch (error) {
-        console.error("Erreur lors de la suppression de la personnalité:", error);
+        console.error("Error deleting personality:", error);
         next(error);
-        res.status(500).json({ error: error.message });
+        res.status(500).json({ error: "Error deleting personality." });
     }
 };
 
