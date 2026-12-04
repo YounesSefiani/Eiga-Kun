@@ -20,7 +20,7 @@ const readPersonality = async (req, res) => {
     } else {
         res.status(200).json(personality);
     }
-}
+};
 
 const readPersonalityFull = async (req, res) => {
     const personality = await tables.personalities.readPersonalityById(req.params.id);
@@ -29,13 +29,13 @@ const readPersonalityFull = async (req, res) => {
     }
     const personalityMovies = await tables.castings.readPersonalityMovies(personality.id);
     const personalitySeries = await tables.castings.readPersonalitySeries(personality.id);
-    const fullPersonality = {
-        ...personality,
-        movies: personalityMovies || [],
-        series: personalitySeries || []
-    };
-    res.status(200).json(fullPersonality);
-}
+    const personalityNationalities = await tables.nationalities.readNationalitiesInPersonality(personality.id);
+    personality.movies = personalityMovies || [];
+    personality.series = personalitySeries || [];
+    personality.nationalities = personalityNationalities || [];
+    res.status(200).json(personality);
+};
+
 // E - BREAD - EDIT
 const editPersonality = async (req, res, next) => {
     try {
@@ -74,7 +74,7 @@ const editPersonality = async (req, res, next) => {
         next(error)
         res.status(500).json({ error: error.message });
     }
-}
+};
 
 // A - BREAD - ADD
 const addPersonality = async (req, res, next) => {

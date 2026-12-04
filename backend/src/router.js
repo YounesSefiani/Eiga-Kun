@@ -276,4 +276,28 @@ router.put(
 router.delete("/subUniverses/:id", subUniversesControllers.destroySubUniverse);
 router.post("/subUniverses/works", subUniversesWorksControllers.linkSubUniverseToWork);
 router.put("/subUniverses/works/:id", subUniversesWorksControllers.editSubUniverseToWork);
+
+// NATIONALITIES //
+const nationalitiesControllers = require("./controllers/NationalitiesControllers/nationalitiesControllers");
+const nationalitiesWPControllers = require("./controllers/NationalitiesControllers/nationalitiesWPControllers");
+const uploadNationalities = require("./Middlewares/Multer/MulterNationalities");
+router.get("/nationalities", nationalitiesControllers.browseNationalities);
+router.get("/nationalities/:id", nationalitiesControllers.readNationality);
+router.get("/nationalities/:id/movies", nationalitiesControllers.readMoviesByNationality);
+router.get("/nationalities/:id/series", nationalitiesControllers.readSeriesByNationality);
+router.post(
+  "/nationalities",
+  uploadNationalities.fields([{ name: "nationality_flag", maxCount: 1 }]),
+  nationalitiesControllers.addNationality,
+);
+router.put(
+  "/nationalities/:id",
+  uploadNationalities.fields([{ name: "nationality_flag", maxCount: 1 }]),
+  nationalitiesControllers.editNationality,
+);
+router.delete("/nationalities/:id", nationalitiesControllers.destroyNationality);
+router.post("/nationalities/works", nationalitiesWPControllers.linkNationalityToWorkPersonality);
+router.put("/nationalities/works/:id", nationalitiesWPControllers.editNationalityToWorkPersonality);
+router.delete("/nationalities/works/:id", nationalitiesWPControllers.unlinkNationalityToWorkPersonality);
+
 module.exports = router;

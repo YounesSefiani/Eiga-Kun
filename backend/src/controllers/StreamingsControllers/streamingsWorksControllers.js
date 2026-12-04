@@ -1,5 +1,4 @@
 const tables = require("../../tables");
-const fs = require("fs");
 
 // B - BREAD - BROWSE
 // E - BREAD - EDIT

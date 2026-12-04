@@ -33,8 +33,14 @@ const readFullSerie = async (req, res) => {
     serie.genres = genres || [];
     const themes = await tables.themes.readThemesInSerie(serie.id);
     serie.themes = themes || [];
+    const universes = await tables.universes.readUniversesInSerie(serie.id);
+    serie.universes = universes || [];
+    const subUniverses = await tables.subUniverses.readSubUniversesInSerie(serie.id);
+    serie.subUniverses = subUniverses || [];
     const streamings = await tables.streamings.readStreamingsInSerie(serie.id);
     serie.streamings = streamings || [];
+    const nationalities = await tables.nationalities.readNationalitiesInSerie(serie.id);
+    serie.nationalities = nationalities || [];
     const casting = await tables.castings.readCastingSerie(serie.id);
     serie.casting = casting || [];
 
@@ -48,16 +54,8 @@ const readFullSerie = async (req, res) => {
         };
       }),
     );
-
-    const fullSerie = {
-      ...serie,
-      seasons: seasonsWithEpisodes || [],
-      casting: serie.casting || [],
-      genres: serie.genres || [],
-      themes: serie.themes || [],
-      streamings: serie.streamings || [],
-    };
-    res.status(200).json(fullSerie);
+    serie.seasons = seasonsWithEpisodes || [];
+    res.status(200).json(serie);
   } catch (error) {
     res.status(500).json({ error: error.message });
   }

@@ -14,6 +14,8 @@ const ThemesWorksManager = require("./models/ThemeManagers/ThemeWorkManager");
 const UniverseWorksManager = require("./models/UniverseManagers/UniverseWorkManager");
 const SubUniverseWorksManager = require("./models/SubUniverseManager/SubUniverseWorkManager");
 const StreamingWorksManager = require("./models/StreamingManagers/StreamingWorkManager");
+const NationalityManager = require("./models/NationalitiesManagers/NationalityManager");
+const NationalityWPManager = require("./models/NationalitiesManagers/NationalityWPManager");
 
 const managers = [
     MovieManager,
@@ -32,6 +34,8 @@ const managers = [
     UniverseWorksManager,
     SubUniverseWorksManager,
     StreamingWorksManager,
+    NationalityManager,
+    NationalityWPManager,
 ];
 
 const tables = {};
