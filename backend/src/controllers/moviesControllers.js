@@ -26,8 +26,23 @@ const readFullMovie = async (req, res) => {
   try {
     const movie = await tables.movies.readMovieById(req.params.id);
     if (!movie) {
-      return res.status(404).json({ error: "Movie not found"});
+      return res.status(404).json({ error: "Movie not found" });
     }
+
+    const genres = await tables.genres.readGenresInMovie(movie.id);
+    movie.genres = genres || [];
+    
+    const themes = await tables.themes.readThemesInMovie(movie.id);
+    movie.themes = themes || [];
+
+    const universes = await tables.universes.readUniversesInMovie(movie.id);
+    movie.universes = universes || [];
+
+    const subUniverses = await tables.subUniverses.readSubUniversesInMovie(movie.id);
+    movie.subUniverses = subUniverses || [];
+
+    const streamings = await tables.streamings.readStreamingsInMovie(movie.id);
+    movie.streamings = streamings || [];
 
     const casting = await tables.castings.readCastingMovie(movie.id);
     movie.casting = casting || [];
@@ -47,7 +62,7 @@ const editMovie = async (req, res, next) => {
     const movie = await tables.movies.readMovieById(id);
 
     if (!movie) {
-      return res.status(404).json({ message: "Film non trouvé." });
+      return res.status(404).json({ message: "Movie not found." });
     }
 
     const updatedMovieDatas = {
@@ -57,19 +72,29 @@ const editMovie = async (req, res, next) => {
         updateMovie.original_title !== undefined
           ? updateMovie.original_title
           : movie.original_title,
-      poster:
-        files?.poster ? files.poster[0].filename : updateMovie.poster !== undefined ? updateMovie.poster : movie.poster,
-      original_poster:
-        files?.original_poster ? files.original_poster[0].filename : updateMovie.original_poster !== undefined
+      poster: files?.poster
+        ? files.poster[0].filename
+        : updateMovie.poster !== undefined
+          ? updateMovie.poster
+          : movie.poster,
+      original_poster: files?.original_poster
+        ? files.original_poster[0].filename
+        : updateMovie.original_poster !== undefined
           ? updateMovie.original_poster
           : movie.original_poster,
-      background:
-        files?.background ? files.background[0].filename : updateMovie.background !== undefined
+      background: files?.background
+        ? files.background[0].filename
+        : updateMovie.background !== undefined
           ? updateMovie.background
           : movie.background,
-      logo: files?.logo ? files.logo[0].filename : updateMovie.logo !== undefined ? updateMovie.logo : movie.logo,
-      original_logo:
-        files?.original_logo ? files.original_logo[0].filename : updateMovie.original_logo !== undefined
+      logo: files?.logo
+        ? files.logo[0].filename
+        : updateMovie.logo !== undefined
+          ? updateMovie.logo
+          : movie.logo,
+      original_logo: files?.original_logo
+        ? files.original_logo[0].filename
+        : updateMovie.original_logo !== undefined
           ? updateMovie.original_logo
           : movie.original_logo,
       trailer:
@@ -96,16 +121,16 @@ const editMovie = async (req, res, next) => {
     if (!updatedMovie) {
       return res
         .status(404)
-        .json({ message: "Film non trouvé après mise à jour." });
+        .json({ message: "Movie not found after update." });
     }
     res.status(200).json({
-      message: "Film mis à jour avec succès.",
+      message: "Movie updated successfully.",
       updateMovie: updatedMovie,
     });
   } catch (err) {
-    console.error("Erreur lors de la mise à jour du film :", err);
+    console.error("Error updating movie:", err);
     next(err);
-    res.status(500).json({ error: "Erreur lors de la mise à jour du film." });
+    res.status(500).json({ error: "Error updating movie." });
   }
 };
 
@@ -136,44 +161,54 @@ const addMovie = async (req, res, next) => {
       movieDatas,
     });
   } catch (error) {
-if (files?.poster) {
-       files.poster.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur lors de la suppression du fichier:', err);
-         });
-       });
-     }
-     if (files?.original_poster) {
-       files.original_poster.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur lors de la suppression du fichier:', err);
-         });
-       });
-     }
-     if (files?.background) {
-       files.background.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur lors de la suppression du fichier:', err);
-         });
-       });
-     }
-     if (files?.logo) {
-       files.logo.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur lors de la suppression du fichier:', err);
-         });
-       });
-     }
-     if (files?.original_logo) {
-       files.original_logo.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur lors de la suppression du fichier:', err);
-         });
-       });
-     }
-     res.status(500).json({ error: "Erreur lors de la création du film", details: error.message });
-     next(error);
-     console.error(error);
+    if (files?.poster) {
+      files.poster.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err)
+            console.error("Erreur lors de la suppression du fichier:", err);
+        });
+      });
+    }
+    if (files?.original_poster) {
+      files.original_poster.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err)
+            console.error("Erreur lors de la suppression du fichier:", err);
+        });
+      });
+    }
+    if (files?.background) {
+      files.background.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err)
+            console.error("Erreur lors de la suppression du fichier:", err);
+        });
+      });
+    }
+    if (files?.logo) {
+      files.logo.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err)
+            console.error("Erreur lors de la suppression du fichier:", err);
+        });
+      });
+    }
+    if (files?.original_logo) {
+      files.original_logo.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err)
+            console.error("Erreur lors de la suppression du fichier:", err);
+        });
+      });
+    }
+    res
+      .status(500)
+      .json({
+        error: "Erreur lors de la création du film",
+        details: error.message,
+      });
+    next(error);
+    console.error(error);
   }
 };
 

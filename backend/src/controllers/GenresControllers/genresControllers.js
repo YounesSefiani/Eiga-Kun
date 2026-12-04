@@ -1,4 +1,4 @@
-const tables = require("../tables");
+const tables = require("../../tables");
 const fs = require("fs");
 const path = require("path");
 
@@ -114,7 +114,7 @@ const addGenre = async (req, res, next) => {
   try {
     const createdGenre = await tables.genres.createGenre(genreDatas);
     res.status(201).json({
-      message: "Le genre a été crée avec succès.",
+      message: "Genre created successfully",
       id: createdGenre,
       genreDatas,
     });
@@ -122,14 +122,14 @@ const addGenre = async (req, res, next) => {
     if (files?.genre_movie_picture) {
       files.genre_movie_picture.forEach((file) => {
         fs.unlink(file.path, (err) => {
-          if (err) console.error("Erreur de suppression du fichier:", err);
+          if (err) console.error("Error deleting file :", err);
         });
       });
     }
     if (files?.genre_serie_picture) {
       files.genre_serie_picture.forEach((file) => {
         fs.unlink(file.path, (err) => {
-          if (err) console.error("Erreur de suppression du fichier:", err);
+          if (err) console.error("Error deleting file :", err);
         });
       });
     }

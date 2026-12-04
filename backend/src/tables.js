@@ -4,6 +4,16 @@ const SeasonManager = require("./models/SeasonManager");
 const EpisodeManager = require("./models/EpisodeManager");
 const PersonalityManager = require("./models/PersonalityManager");
 const CastingManager = require("./models/CastingManager");
+const GenreManager = require("./models/GenreManagers/GenreManager");
+const ThemeManager = require("./models/ThemeManagers/ThemeManager");
+const StreamingManager = require("./models/StreamingManagers/StreamingManager");
+const UniverseManager = require("./models/UniverseManagers/UniverseManager");
+const SubUniverseManager = require("./models/SubUniverseManager/SubUniverseManager");
+const GenresWorksManager = require("./models/GenreManagers/GenreWorkManager");
+const ThemesWorksManager = require("./models/ThemeManagers/ThemeWorkManager");
+const UniverseWorksManager = require("./models/UniverseManagers/UniverseWorkManager");
+const SubUniverseWorksManager = require("./models/SubUniverseManager/SubUniverseWorkManager");
+const StreamingWorksManager = require("./models/StreamingManagers/StreamingWorkManager");
 
 const managers = [
     MovieManager,
@@ -12,6 +22,16 @@ const managers = [
     EpisodeManager,
     PersonalityManager,
     CastingManager,
+    GenreManager,
+    ThemeManager,
+    StreamingManager,
+    UniverseManager,
+    SubUniverseManager,
+    GenresWorksManager,
+    ThemesWorksManager,
+    UniverseWorksManager,
+    SubUniverseWorksManager,
+    StreamingWorksManager,
 ];
 
 const tables = {};

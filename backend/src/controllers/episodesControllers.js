@@ -12,18 +12,13 @@ const browseEpisodes = async (req, res) => {
   }
 };
 
-// R - READ - READ ONE EPISODE
+// R - BREAD - READ ONE EPISODE
 const readEpisodeById = async (req, res, next) => {
-  try {
-    const episodeId = req.params.id;
-    const episode = await tables.episodes.readEpisodeById(episodeId);
-    if (!episode) {
-      return res.status(404).json({ error: "Episode not found" });
-    }
-    res.status(200).json(episode);
-  } catch (error) {
-    next(error);
+  const episode = await tables.episodes.readEpisodeById(req.params.id);
+  if (!episode) {
+    return res.status(404).json({ error: "Episode not found." });
   }
+  res.status(200).json(episode);
 };
 
 // E - BREAD - EDIT EPISODE
@@ -54,7 +49,7 @@ const editEpisode = async (req, res, next) => {
     };
 
     await tables.episodes.updateEpisode(id, updatedEpisodeDatas);
-    res.status(200).json({ message: "Episode updated successfully" });
+    res.status(200).json({ message: "Episode updated successfully." });
   } catch (error) {
     next(error);
   }
@@ -79,14 +74,14 @@ const addEpisode = async (req, res, next) => {
     if (files?.episode_image) {
       files.episode_image.forEach((file) => {
         fs.unlink(file.path, (err) => {
-          if (err) console.error("Erreur suppression fichier:", err);
+          if (err) console.error("Error deleting file :", err);
         });
       });
     }
     res
       .status(500)
       .json({
-        error: "Erreur lors de la création de l'épisode",
+        error: "Error creating episode",
         details: error.message,
       });
     next(error);
@@ -98,7 +93,7 @@ const destroyEpisode = async (req, res, next) => {
   const { id } = req.params;
   try {
     await tables.episodes.deleteEpisode(id);
-    res.status(200).json({ message: "Episode deleted successfully" });
+    res.status(200).json({ message: "Episode deleted successfully." });
   } catch (error) {
     next(error);
   }

@@ -53,7 +53,7 @@ const addCasting = async (req, res, next) => {
     };
     try {
         const createdCasting = await tables.castings.createCasting(castingDatas);
-        res.status(201).json({ message: "Casting ajouté avec succès.", id: createdCasting, castingDatas});
+        res.status(201).json({ message: "Casting created successfully.", id: createdCasting, castingDatas});
     } catch (error) {
         res.status(500).json({ error: error.message });
         next(error);
@@ -66,7 +66,7 @@ const deleteCasting = async (req, res, next) => {
    const { id } = req.params;
    try {
     await tables.castings.deleteCasting(id);
-    res.status(200).json({ message: "Casting supprimé avec succès." });
+    res.status(200).json({ message: "Casting deleted successfully." });
    } catch (error) {
        res.status(500).json({ error: error.message });
        next(error);

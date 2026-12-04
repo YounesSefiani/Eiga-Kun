@@ -12,11 +12,11 @@ const browseSeries = async (req, res) => {
   }
 };
 
-// R - BREAD - READ ONE
+// R - BREAD - READ ONE SERIE
 const readSerie = async (req, res) => {
   const serie = await tables.series.readSerieById(req.params.id);
   if (!serie) {
-    return res.status(404).json({ error: "Serie not found" });
+    return res.status(404).json({ error: "Serie not found." });
   } else {
     res.status(200).json(serie);
   }
@@ -26,9 +26,15 @@ const readFullSerie = async (req, res) => {
   try {
     const serie = await tables.series.readSerieById(req.params.id);
     if (!serie) {
-      return res.status(404).json({ error: "Serie not found"});
+      return res.status(404).json({ error: "Serie not found." });
     }
 
+    const genres = await tables.genres.readGenresInSerie(serie.id);
+    serie.genres = genres || [];
+    const themes = await tables.themes.readThemesInSerie(serie.id);
+    serie.themes = themes || [];
+    const streamings = await tables.streamings.readStreamingsInSerie(serie.id);
+    serie.streamings = streamings || [];
     const casting = await tables.castings.readCastingSerie(serie.id);
     serie.casting = casting || [];
 
@@ -38,14 +44,18 @@ const readFullSerie = async (req, res) => {
         const episodes = await tables.episodes.readEpisodesBySeason(season.id);
         return {
           ...season,
-          episodes : episodes || season.episodes }
-      })
+          episodes: episodes || season.episodes,
+        };
+      }),
     );
 
     const fullSerie = {
       ...serie,
-      seasons: seasonsWithEpisodes,
-      casting: serie.casting,
+      seasons: seasonsWithEpisodes || [],
+      casting: serie.casting || [],
+      genres: serie.genres || [],
+      themes: serie.themes || [],
+      streamings: serie.streamings || [],
     };
     res.status(200).json(fullSerie);
   } catch (error) {
@@ -63,7 +73,7 @@ const editSerie = async (req, res, next) => {
     const serie = await tables.series.readSerieById(id);
 
     if (!serie) {
-      return res.status(404).json({ message: "Série non trouvée." });
+      return res.status(404).json({ message: "Serie not found." });
     }
 
     const updatedSerieDatas = {
@@ -136,16 +146,18 @@ const editSerie = async (req, res, next) => {
     if (!updatedSerie) {
       return res
         .status(404)
-        .json({ message: "Série non trouvée après mise à jour." });
+        .json({ message: "Serie not found after update." });
     }
     res.status(200).json({
-      message: "Série mise à jour avec succès.",
+      message: "Serie updated successfully.",
       updatedSerie: updatedSerie,
     });
   } catch (err) {
-    console.error("Erreur lors de la mise à jour de la série :", err);
+    console.error("Error updating serie:", err);
     next(err);
-    res.status(500).json({ error: "Erreur lors de la mise à jour de la série." });
+    res
+      .status(500)
+      .json({ error: "Error updating serie." });
   }
 };
 
@@ -171,49 +183,54 @@ const addSerie = async (req, res, next) => {
   try {
     const createdSerie = await tables.series.createSerie(serieDatas);
     res.status(201).json({
-      message: "Série ajoutée avec succès.",
+      message: "Serie added successfully.",
       id: createdSerie,
       serieDatas,
     });
- } catch (error) {
-     if (files?.poster) {
-       files.poster.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur suppression fichier:', err);
-         });
-       });
-     }
-     if (files?.original_poster) {
-       files.original_poster.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur suppression fichier:', err);
-         });
-       });
-     }
-     if (files?.background) {
-       files.background.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur suppression fichier:', err);
-         });
-       });
-     }
-     if (files?.logo) {
-       files.logo.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur suppression fichier:', err);
-         });
-       });
-     }
-     if (files?.original_logo) {
-       files.original_logo.forEach((file) => {
-         fs.unlink(file.path, (err) => {
-           if (err) console.error('Erreur suppression fichier:', err);
-         });
-       });
-     }
-     res.status(500).json({ error: "Erreur lors de la création de la série", details: error.message });
-     next(error);
-     console.error(error);
+  } catch (error) {
+    if (files?.poster) {
+      files.poster.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err) console.error("Error deleting file:", err);
+        });
+      });
+    }
+    if (files?.original_poster) {
+      files.original_poster.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err) console.error("Error deleting file:", err);
+        });
+      });
+    }
+    if (files?.background) {
+      files.background.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err) console.error("Error deleting file:", err);
+        });
+      });
+    }
+    if (files?.logo) {
+      files.logo.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err) console.error("Error deleting file:", err);
+        });
+      });
+    }
+    if (files?.original_logo) {
+      files.original_logo.forEach((file) => {
+        fs.unlink(file.path, (err) => {
+          if (err) console.error("Error deleting file:", err);
+        });
+      });
+    }
+    res
+      .status(500)
+      .json({
+        error: "Error creating serie",
+        details: error.message,
+      });
+    next(error);
+    console.error(error);
   }
 };
 
@@ -222,11 +239,13 @@ const destroySerie = async (req, res, next) => {
   const { id } = req.params;
   try {
     await tables.series.deleteSerie(id);
-    res.status(200).json({ message: "Série supprimée avec succès." });
+    res.status(200).json({ message: "Serie deleted successfully." });
   } catch (err) {
-    console.error("Erreur lors de la suppression de la série :", err);
+    console.error("Error deleting serie:", err);
     next(err);
-    res.status(500).json({ error: "Erreur lors de la suppression de la série." });
+    res
+      .status(500)
+      .json({ error: "Error deleting serie." });
   }
 };
 

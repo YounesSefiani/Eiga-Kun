@@ -1,4 +1,4 @@
-const tables = require("../tables");
+const tables = require("../../tables");
 const fs = require("fs");
 const path = require("path");
 
@@ -93,7 +93,7 @@ const editTheme = async (req, res) => {
     await tables.themes.updateTheme(id, updatedThemeDatas);
     res
       .status(200)
-      .json({ message: "Thème mise à jour avec succès", id, updatedThemeDatas });
+      .json({ message: "Theme updated successfully.", id, updatedThemeDatas });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
@@ -117,7 +117,7 @@ const addTheme = async (req, res, next) => {
   try {
     const createdTheme = await tables.themes.createTheme(themeDatas);
     res.status(201).json({
-      message: "Le thème a été créé avec succès.",
+      message: "Theme created successfully.",
       id: createdTheme,
       themeDatas,
     });
@@ -125,14 +125,14 @@ const addTheme = async (req, res, next) => {
     if (files?.theme_movie_picture) {
       files.theme_movie_picture.forEach((file) => {
         fs.unlink(file.path, (err) => {
-          if (err) console.error("Erreur de suppression du fichier:", err);
+          if (err) console.error("Error deleting file :", err);
         });
       });
     }
     if (files?.theme_serie_picture) {
       files.theme_serie_picture.forEach((file) => {
         fs.unlink(file.path, (err) => {
-          if (err) console.error("Erreur de suppression du fichier:", err);
+          if (err) console.error("Error deleting file :", err);
         });
       });
     }
@@ -145,7 +145,7 @@ const destroyTheme = async (req, res) => {
   const { id } = req.params;
   try {
     await tables.themes.deleteTheme(id);
-    res.status(200).json({ message: "Thème supprimé avec succès", id });
+    res.status(200).json({ message: "Theme deleted successfully.", id });
   } catch (error) {
     res.status(500).json({ error: error.message });
   }
