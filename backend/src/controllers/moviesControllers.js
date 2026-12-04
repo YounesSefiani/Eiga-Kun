@@ -44,6 +44,9 @@ const readFullMovie = async (req, res) => {
     const streamings = await tables.streamings.readStreamingsInMovie(movie.id);
     movie.streamings = streamings || [];
 
+    const nationalities = await tables.nationalities.readNationalitiesInMovie(movie.id);
+    movie.nationalities = nationalities || [];
+
     const casting = await tables.castings.readCastingMovie(movie.id);
     movie.casting = casting || [];
     res.status(200).json(movie);

@@ -50,4 +50,7 @@ app.use('../src/assets/SubUniverses/Images', express.static(path.join(__dirname,
 // STREAMINGS PICTURES //
 app.use('../src/assets/Streamings/Images', express.static(path.join(__dirname, 'assets/Streamings/Images')));
 app.use('../src/assets/Streamings/Icons', express.static(path.join(__dirname, 'assets/Streamings/Icons')));
+
+// NATIONALITIES FLAGS //
+app.use('../src/assets/Nationalities/Flags', express.static(path.join(__dirname, 'assets/Nationalities/Flags')));
 module.exports = app;
