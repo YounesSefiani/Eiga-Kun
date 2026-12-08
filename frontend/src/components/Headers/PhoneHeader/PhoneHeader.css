@@ -1,0 +1,125 @@
+/* VERSION PC */
+@media screen and (min-width: 1440px) {
+  .phoneHeader {
+    display: none;
+  }
+}
+
+/* VERSION DESKTOP */
+@media screen and (min-width: 1024px) and (max-width: 1439px) {
+  .phoneHeader {
+    display: none;
+  }
+}
+
+/* VERSION TABLET */
+@media screen and (min-width: 769px) and (max-width: 1023px) {
+  .phoneHeader {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    gap: 10px;
+    padding: 10px 0;
+    color: #ffb20c;
+    background-color: black;
+    border: 4px solid #ffb20c;
+
+    img {
+      object-fit: contain;
+      width: 20rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      width: 100%;
+      height: auto;
+
+      input {
+        width: 50%;
+        height: auto;
+        padding: 5px;
+        font-size: 16px;
+        border: 2px solid #ffb20c;
+      }
+
+      button {
+        height: auto;
+        padding: 0 10px;
+        font-size: 16px;
+        color: #ffb20c;
+        background-color: black;
+        border: 2px solid #ffb20c;
+        transition: all 0.3s ease;
+
+        &:active {
+          background-color: #ffb20c;
+          color: black;
+        }
+      }
+    }
+  }
+}
+
+/* VERSION PHONE */
+@media screen and (max-width: 768px) {
+  .phoneHeader {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    gap: 10px;
+    padding: 10px 0;
+    color: #ffb20c;
+    background-color: black;
+    border: 4px solid #ffb20c;
+
+    img {
+      object-fit: contain;
+      width: 15rem;
+    }
+
+    form {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      width: 100%;
+      height: auto;
+
+      input {
+        width: 50%;
+        height: auto;
+        padding: 5px;
+        font-size: 16px;
+        border: 2px solid #ffb20c;
+      }
+
+      button {
+        height: auto;
+        padding: 0 10px;
+        font-size: 16px;
+        color: #ffb20c;
+        background-color: black;
+        border: 2px solid #ffb20c;
+        transition: all 0.3s ease;
+
+        &:active {
+          background-color: #ffb20c;
+          color: black;
+        }
+      }
+    }
+  }
+}
