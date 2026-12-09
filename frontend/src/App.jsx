@@ -1,122 +1,116 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import Carousel from "react-bootstrap/Carousel";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [index, setIndex] = useState(0);
+
+  const handleSelect = (selectedIndex) => {
+    setIndex(selectedIndex);
+  };
+
+  const now = new Date();
+  const avengersCountDown = new Date("2026-12-16");
+  const timeDiff = avengersCountDown - now;
+  const daysLeft = String(
+    Math.floor(timeDiff / (1000 * 60 * 60 * 24)),
+  ).padStart(2, "0");
+  const hoursLeft = String(
+    Math.floor((timeDiff / (1000 * 60 * 60)) % 24),
+  ).padStart(2, "0");
+  const minutesLeft = String(
+    Math.floor((timeDiff / (1000 * 60)) % 60),
+  ).padStart(2, "0");
+  const secondsLeft = String(Math.floor((timeDiff / 1000) % 60)).padStart(
+    2,
+    "0",
+  );
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      <div className="homePage">
+        <Carousel activeIndex={index} onSelect={handleSelect}>
+          <Carousel.Item>
+            <img
+              src="https://image.tmdb.org/t/p/original/Ad0C6CKwmp9mNz2iit2r9shuZTN.jpg"
+              alt="Avengers : Doomsday"
+            />
+            <Carousel.Caption>
+              <h3>Doomsday approche !</h3>
+              <p>
+                Les Avengers doivent se préparer à la plus grande menace.
+                <br />
+                Avengers : Doomsday, le 16 Décembre au cinéma !
+              </p>
+            </Carousel.Caption>
+          </Carousel.Item>
+          <Carousel.Item>
+            <img
+              src="https://image.tmdb.org/t/p/original/uyCbQmAn07QBcHEQCbTp0z0kN3F.jpg"
+              alt="Harry Potter"
+            />
+            <Carousel.Caption>
+              <h3>Harry Potter, une nouvelle histoire !</h3>
+              <p>
+                Découvrez les nouvelles aventures de Harry Potter.
+                <br />
+                Harry Potter, la série, le 25 Décembre sur HBO MAX !
+              </p>
+            </Carousel.Caption>
+          </Carousel.Item>
+          <Carousel.Item>
+            <img
+              src="https://image.tmdb.org/t/p/original/9jmoUKnbUEkq0YpjPhhRZl6Kb1m.jpg"
+              alt="Patrick Stewart"
+            />
+            <Carousel.Caption>
+              <h3>Patrick Stewart nous a quitté (1940 - 2026) !</h3>
+              <p>
+                Le célèbre interprète de Charles Xavier (X-Men) et Capitain
+                Picard (Star-Trek), Sir Patrick Stewart est décédé à l'âge de 86
+                ans.
+              </p>
+            </Carousel.Caption>
+          </Carousel.Item>
+        </Carousel>
+        <div className="avengers-countdown">
+          <div className="avengers-countdown-content">
+            <div className="avengers-countdown-left">
+              <img
+                src="https://image.tmdb.org/t/p/original/escYxoJ3558EBGS97cnvaMH2nHU.jpg"
+                alt="Avengers : Doomsday"
+              />
+            </div>
+            <div className="avengers-countdown-right">
+              <img
+                src="https://image.tmdb.org/t/p/original/ggTGX5lMwzoSbm2WmlAFBK0EQdO.png"
+                alt="Avengers Logo"
+              />
+              <div className="avengers-countdown-timer">
+                <p>
+                  {daysLeft} :<br />
+                  jours
+                </p>
+                <p>
+                  {hoursLeft} :<br />
+                  heures
+                </p>
+                <p>
+                  {minutesLeft} :<br />
+                  minutes
+                </p>
+                <p>
+                  {secondsLeft} :<br />
+                  secondes
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div>
-          <h1>Get started !</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 2)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      </div>
+    </div>
+  );
 }
 
-export default App
+export default App;
