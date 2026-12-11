@@ -1,9 +1,13 @@
-body, :root {
+body, :root, html {
   display: flex;
   flex-direction: column;
   width: auto;
-  min-height: 100vh;
+  height: auto;
   margin: 0;
+  background-image: url(./assets/EigaKunBackgrounds/EigaKunBackground.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 
   h1, h2, h3, h4, h5, h6, p {
     margin: 0;
