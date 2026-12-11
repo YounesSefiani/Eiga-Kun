@@ -15,11 +15,12 @@
 /* VERSION TABLET */
 @media screen and (min-width: 769px) and (max-width: 1023px) {
     footer {
-    position: fixed;
+    position: sticky;
     left: 0;
     bottom: 0;
     width: 100%;
     height: 8rem;
+    z-index: 3;
     color: #ffb20c;
     background-color: black;
     border: 4px solid #ffb20c;
@@ -61,11 +62,12 @@
 /* VERSION PHONE */
 @media screen and (max-width: 768px) {
   footer {
-    position: fixed;
+    position: sticky;
     left: 0;
     bottom: 0;
     width: 100%;
     height: 8rem;
+    z-index: 3;
     color: #ffb20c;
     background-color: black;
     border: 4px solid #ffb20c;
