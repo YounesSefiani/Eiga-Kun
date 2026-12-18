@@ -8,7 +8,6 @@
     width: auto;
     height: 100%;
     gap: 20px;
-    border: 4px solid red;
 }
 
 .moviesPageContainer {
@@ -44,6 +43,7 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    text-decoration: none;
 
     img {
         width: 220px;
@@ -84,8 +84,14 @@
         color: #ffb20c;
         background-color: black;
         border: 4px solid #ffb20c;
+        transition: all 0.3s ease;
     }
-}
+    &:hover h4 {
+        background-color: #ffb20c;
+        color: black;
+        border: 4px solid black;
+    }
+    }
 }
 
 /* VERSION DESKTOP */
@@ -98,7 +104,6 @@
     width: auto;
     height: 100%;
     gap: 20px;
-    border: 4px solid red;
 }
 
 .moviesPageContainer {
@@ -183,12 +188,11 @@
 .moviesPage {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
     width: auto;
     height: 100%;
     gap: 20px;
-    border: 4px solid red;
 }
 
 .moviesPageContainer {
@@ -223,6 +227,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-decoration: none;
     gap: 10px;
 
     img {
@@ -239,7 +244,7 @@
         align-items: center;
         width: 150px;
         height: 200px;
-        font-size: 15px;
+        font-size: 10px;
         text-align: center;
         color: #ffb20c;
         gap: 10px;
@@ -247,7 +252,7 @@
         border: 4px solid #ffb20c;
 
         svg {
-            font-size: 40px;
+            font-size: 35px;
             color: #ffb20c;
         }
     }
@@ -273,12 +278,11 @@
 .moviesPage {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
     width: auto;
     height: 100%;
     gap: 20px;
-    border: 4px solid red;
 }
 
 .moviesPageContainer {
@@ -313,6 +317,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-decoration: none;
     gap: 10px;
 
     img {
@@ -329,7 +334,7 @@
         align-items: center;
         width: 130px;
         height: 200px;
-        font-size: 15px;
+        font-size: 8px;
         text-align: center;
         color: #ffb20c;
         gap: 10px;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLoaderData } from "react-router-dom";
+import { useLoaderData, Link } from "react-router-dom";
 import Carousel from "react-bootstrap/Carousel";
 import "bootstrap/dist/css/bootstrap.min.css";
 import HorizontalScroll from "../../../components/HorizontalScroll/HorizontalScroll";
@@ -113,7 +113,7 @@ const MoviesPage = () => {
         <div className="moviesLine">
           <HorizontalScroll>
           {movies2026.map((movie) => (
-            <div key={movie.id} className="movieCard">
+            <Link to={`/movies/${movie.id}`} key={movie.id} className="movieCard">
               {movie.poster ? (
               <img
                 src={
@@ -132,7 +132,7 @@ const MoviesPage = () => {
                 </div>
               )}
               <h4>{movie.title}</h4>
-            </div>
+            </Link>
           ))}
           </HorizontalScroll>
         </div>
@@ -142,7 +142,7 @@ const MoviesPage = () => {
         <div className="moviesLine">
           <HorizontalScroll>
           {movies2027.map((movie) => (
-            <div key={movie.id} className="movieCard">
+            <Link to={`/movies/${movie.id}`} key={movie.id} className="movieCard">
 
               {movie.poster ? (
               <img
@@ -162,7 +162,7 @@ const MoviesPage = () => {
                 </div>
               )}
               <h4>{movie.title}</h4>
-            </div>
+            </Link>
           ))}
           </HorizontalScroll>
         </div>
